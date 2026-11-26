@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "DinoHack Mod",
+  "version": "0.1.0",
+  "description": "Add arcade-style powers to compatible web-hosted Dino runner games.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "DinoHack Mod",
+    "default_popup": "popup.html"
+  }
+}

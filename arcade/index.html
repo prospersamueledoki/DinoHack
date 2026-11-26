@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="DinoHack Arcade — a free, open-source dinosaur arcade shooter.">
+  <title>DinoHack Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DinoHack Arcade home"><span class="brand-mark">D</span><span>DinoHack <b>Arcade</b></span></a>
+      <div class="top-actions"><span class="live-dot"></span><span>ARCADE MODE</span><button id="soundToggle" class="icon-btn" aria-label="Toggle sound" title="Sound coming in a future update">♫</button></div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">THE RUN IS ON</div>
+      <h1>Run fast.<br><span>Hit harder.</span></h1>
+      <p>A tiny dinosaur. A very big problem. How long can you survive?</p>
+    </section>
+
+    <section class="game-card" aria-label="Game">
+      <div class="game-topline"><div><span class="status-dot"></span><span id="gameStatus">READY TO RUN</span></div><div class="scoreline"><span>SCORE</span><strong id="score">000000</strong></div></div>
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="360" aria-label="DinoHack Arcade game area"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-panel">
+            <div class="overlay-kicker">DINO SURVIVAL PROTOCOL</div>
+            <h2 id="overlayTitle">Ready, runner?</h2>
+            <p id="overlayText">Jump over hazards. Blast the drones. Don't stop moving.</p>
+            <button id="startButton" class="start-btn">START RUN <span>→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="game-bottomline">
+        <div class="stat"><span>BEST RUN</span><strong id="best">000000</strong></div>
+        <div class="stat"><span>ELIMINATIONS</span><strong id="kills">000</strong></div>
+        <div class="stat"><span>THREAT LEVEL</span><strong id="level">01 / LOW</strong></div>
+        <button id="pauseButton" class="small-btn">PAUSE <span>P</span></button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div><span class="control-icon">↑</span><div><b>JUMP</b><small>SPACE / ↑</small></div></div>
+      <div><span class="control-icon">↓</span><div><b>DUCK</b><small>↓ ARROW</small></div></div>
+      <div><span class="control-icon">✦</span><div><b>FIRE</b><small>F / J</small></div></div>
+      <div><span class="control-icon">Ⅱ</span><div><b>PAUSE</b><small>P</small></div></div>
+    </section>
+
+    <section class="touch-controls" aria-label="Touch controls">
+      <button id="touchDuck">DUCK</button><button id="touchJump">JUMP</button><button id="touchFire">FIRE ✦</button>
+    </section>
+
+    <footer><span>© 2026 DinoHack contributors</span><span>FREE · OPEN SOURCE · NO TRACKING</span></footer>
+  </main>
+  <script src="src/renderer.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
