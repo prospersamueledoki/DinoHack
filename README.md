@@ -1,55 +1,93 @@
-# DinoHack
+# 🦖 DinoHack
 
 **One dinosaur. Two experiences. Unlimited chaos.**
 
-DinoHack is a dependency-free, open-source browser gaming project with two separate editions:
+![DinoHack Demo](assets/DinoHack-demo.gif)
 
-- **DinoHack Mod** — a reversible JavaScript modification for compatible web-hosted Chrome-Dino-style games. Includes a DevTools build and a Manifest V3 extension.
-- **DinoHack Arcade** — an original standalone 2D arcade runner that works in modern browsers, including Chrome, Edge, Brave, Firefox and Safari.
+DinoHack is a dependency-free, open-source browser gaming project featuring two independent experiences: a game modification toolkit for compatible Chrome-Dino-style games and an original standalone arcade runner.
 
-## Quick start
+## 🎮 Two Ways to Play
+
+### 1. DinoHack Mod
+
+Take control of compatible web-hosted Dino runner games with a collection of gameplay modifications and enhancements.
+
+**Available editions:**
+- **DevTools Edition** — Inject DinoHack directly through the browser's Developer Tools console.
+- **Chrome Extension** — Activate DinoHack on supported tabs through a Manifest V3 browser extension.
+
+### 2. DinoHack Arcade
+
+An original standalone 2D arcade runner built from scratch.
+
+Play independently of Chromium's built-in dinosaur game, using modern browsers including Chrome, Edge, Brave, Firefox and Safari.
+
+## ⚡ Quick Start
 
 ### DinoHack Arcade
 
-Open `arcade/index.html` in a modern browser. No build step or package installation is required.
+1. Download or clone this repository.
+2. Open `arcade/index.html` in a modern browser.
+3. Start playing!
 
-Controls:
-- `Space` / `ArrowUp`: jump
-- `ArrowDown`: duck
-- `F` / `J`: fire
-- `P`: pause
-- `R`: restart after game over
+No build process, package installation or third-party dependencies required.
 
-On touch devices, use the on-screen controls.
+**Controls**
 
-### DinoHack Mod — DevTools
+| Key | Action |
+|---|---|
+| `Space` / `ArrowUp` | Jump |
+| `ArrowDown` | Duck |
+| `F` / `J` | Fire |
+| `P` | Pause |
+| `R` | Restart after game over |
+
+Touch devices automatically use on-screen controls.
+
+### DinoHack Mod — DevTools Edition
 
 1. Open a compatible web-hosted Dino runner.
-2. Open DevTools → Console.
-3. Paste the contents of `browser-hack/devtools/dinohack.js`.
-4. Press Enter.
+2. Open Developer Tools (`F12`).
+3. Navigate to the Console.
+4. Paste the contents of `browser-hack/devtools/dinohack.js`.
+5. Press Enter.
 
-The mod exposes `window.dinoHack`. Try `dinoHack.godMode()`, `dinoHack.autoPlay()`, `dinoHack.shoot()` and `dinoHack.destroy()`.
+The modification exposes a JavaScript API through `window.dinoHack`.
 
-**Compatibility:** the DevTools edition expects a game exposing the Chromium-style `Runner.getInstance()` API. It is not a universal hack for every dinosaur game. It cannot be injected into Chrome's protected `chrome://dino` page by a normal extension.
+Try:
 
-### DinoHack Mod — Chrome extension
+```javascript
+dinoHack.godMode()
+dinoHack.autoPlay()
+dinoHack.shoot()
+dinoHack.destroy()
+```
 
-1. Open `chrome://extensions`.
-2. Enable Developer mode.
-3. Choose **Load unpacked**.
+**Compatibility note:** The DevTools edition expects a game exposing the Chromium-style `Runner.getInstance()` API. It is not designed to work with every dinosaur game.
+
+It cannot be injected into Chrome's protected `chrome://dino` page through a normal browser extension.
+
+### DinoHack Mod — Chrome Extension
+
+1. Navigate to `chrome://extensions`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
 4. Select the `browser-hack/extension` folder.
-5. Open a compatible web-hosted Dino runner and click the DinoHack extension icon.
-6. Press **Activate on this tab**.
+5. Open a compatible web-hosted Dino runner.
+6. Click the DinoHack extension icon.
+7. Select **Activate on this tab**.
 
-The extension uses `activeTab` and `scripting`: it only injects after the user explicitly activates it on the current tab. Browser-internal pages, Chrome Web Store pages and other restricted pages cannot be injected into.
+The extension uses Chrome's `activeTab` and `scripting` permissions. Injection happens only after the user explicitly activates it on the current tab.
 
-## Repository layout
+Browser-internal pages, Chrome Web Store pages and other restricted pages cannot be injected into.
+
+## 📁 Repository Structure
 
 ```text
 DinoHack/
 ├── browser-hack/
-│   ├── devtools/dinohack.js
+│   ├── devtools/
+│   │   └── dinohack.js
 │   └── extension/
 │       ├── manifest.json
 │       ├── popup.html
@@ -62,24 +100,52 @@ DinoHack/
 │       ├── game.js
 │       ├── renderer.js
 │       └── input.js
+├── assets/
+│   └── DinoHack-demo.gif
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── CHANGELOG.md
 ```
 
-## Project principles
+## 🛡️ Project Principles
+
+DinoHack is built around a few simple principles:
 
 - No third-party runtime dependencies.
-- No analytics, accounts, tracking or ads.
+- No analytics, tracking, accounts or advertisements.
 - No remote code execution.
-- Modifications should be reversible.
-- Arcade gameplay is original and independent of Chromium's game code.
-- Keep the two editions independently usable.
+- Reversible modifications.
+- Original, independent Arcade gameplay.
+- Both editions remain independently usable.
 
-## Current status
+## 🚀 What's Next?
 
-This is the initial playable scaffold. Arcade currently includes movement, jumping, ducking, firing, cacti, drones, collisions, score, pause/restart and touch controls. Boss waves, persistent upgrades, sound, sprites and PWA packaging are planned follow-ups.
+DinoHack is just getting started.
 
-## License
+Future development may include:
 
-MIT. See [LICENSE](LICENSE).
+- Improved dinosaur sprites and animations.
+- More weapons and gameplay abilities.
+- Power-ups and boss encounters.
+- Sound effects and additional visual effects.
+- Persistent upgrades and progression.
+- Progressive Web App (PWA) support.
+- More arcade gameplay features.
+
+Follow the repository to keep up with development and future releases.
+
+## 🤝 Contributing
+
+Contributions, bug reports, ideas and suggestions are welcome!
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+
+## 📜 License
+
+DinoHack is released under the **MIT License**.
+
+See [LICENSE](LICENSE) for details.
+
+---
+
+**Made with JavaScript and a little dinosaur chaos. 🦖**
